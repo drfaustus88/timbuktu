@@ -7,33 +7,74 @@
   <style>
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 600px;
+      max-width: 700px;
       margin: 40px auto;
       padding: 0 20px;
       line-height: 1.5;
     }
-    button {
-      padding: 8px 16px;
-      margin: 4px;
-      cursor: pointer;
+    section {
+      margin: 30px 0;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
     }
-    #status {
-      margin-top: 20px;
-      padding: 12px;
-      background: #f0f0f0;
+    h2 { margin-top: 0; }
+    input, button {
+      padding: 8px 12px;
+      margin: 4px 4px 4px 0;
+    }
+    button { cursor: pointer; }
+    #status, #authStatus, #dbStatus, #storageStatus {
+      margin-top: 12px;
+      padding: 10px;
+      background: #f5f5f5;
       border-radius: 6px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
-  <h1>Timbuktu</h1>
-  <p>Plain HTML + JavaScript project connected to Supabase.</p>
+  <h1>Timbuktu + Supabase</h1>
+  <p>Plain HTML + JavaScript demo covering <strong>Auth</strong>, <strong>Database</strong> and <strong>Storage</strong>.</p>
 
-  <button id="testBtn">Test Supabase Connection</button>
+  <!-- CONNECTION TEST -->
+  <section>
+    <h2>1. Connection</h2>
+    <button id="testBtn">Test Connection</button>
+    <div id="status">Status: waiting...</div>
+  </section>
 
-  <div id="status">Status: waiting...</div>
+  <!-- AUTH -->
+  <section>
+    <h2>2. Authentication</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <br>
+    <button id="signUpBtn">Sign Up</button>
+    <button id="signInBtn">Sign In</button>
+    <button id="signOutBtn">Sign Out</button>
+    <div id="authStatus">Not signed in</div>
+  </section>
 
-  <!-- Supabase JS client via CDN -->
+  <!-- DATABASE -->
+  <section>
+    <h2>3. Database</h2>
+    <p>Make sure you have a table called <code>notes</code> with a column <code>content</code> (text).</p>
+    <input type="text" id="noteInput" placeholder="Write a note..." style="width: 60%">
+    <button id="addNoteBtn">Add Note</button>
+    <button id="loadNotesBtn">Load Notes</button>
+    <div id="dbStatus">No notes loaded yet</div>
+  </section>
+
+  <!-- STORAGE -->
+  <section>
+    <h2>4. Storage</h2>
+    <p>Make sure you have a public bucket called <code>uploads</code>.</p>
+    <input type="file" id="fileInput">
+    <button id="uploadBtn">Upload File</button>
+    <div id="storageStatus">No file uploaded yet</div>
+  </section>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/app.js"></script>
 </body>
